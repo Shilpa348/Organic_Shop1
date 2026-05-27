@@ -17,11 +17,20 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from myshopapp import views
-from myshopapp.views import productsList
+from myshopapp.views import productsList,productsDetails,createProduct,updateProduct
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('',views.loginpage,name='login'),
     path('createuser/',views.createUser,name='createuser'),
     path('products/',productsList.as_view(),name='products'),
+    path('productsdesc/<int:pk>',productsDetails.as_view(),name='productdetails'),
+    path('createproduct/',createProduct.as_view(),name='createproduct'),
+    path('updateproduct/<int:pk>',updateProduct.as_view(),name='updateproduct'),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL,
+                          document_root=settings.MEDIA_ROOT)

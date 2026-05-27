@@ -6,15 +6,27 @@
     <title>Document</title>
 </head>
 <body>
-    {%if products%}
-    <ul>
-        {% for product in products%}
-            {{product.name}}
-            {{product.price}}
-            {{product.description}}
-        {%endfor%}
-    </ul>
-    {% endif %}    
+    <div class="products-container">
+
+    {% for product in products %}
+
+    <div class="card">
+
+        <a href="{% url 'productdetails' product.id %}">
+            <img src="{{ product.image.url }}" width="200">
+            <h3>{{ product.name }}</h3>
+            <p>₹ {{ product.price }}</p>
+        </a>
+
+        <a href="{% url 'updateproduct' product.id %}">
+            <button>Update Product</button>
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
 
 </body>
 </html>
